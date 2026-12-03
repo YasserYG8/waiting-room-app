@@ -8,7 +8,7 @@ void main() {
     manager.addClient('Gombra Yasser');
 
     expect(manager.clients.length, 1);
-    expect(manager.clients.first, 'Gombra Yasser');
+    expect(manager.clients.first.name, 'Gombra Yasser');
   });
 
   test('should remove a client from the waiting list', () {
@@ -19,7 +19,7 @@ void main() {
     manager.removeClient('Gombra Yasser');
 
     expect(manager.clients.length, 1);
-    expect(manager.clients.first, 'Gombra Yasser');
+    expect(manager.clients.first.name, 'Gombra Yasser');
   });
 
   test('should remove the first client when nextClient is called', () {
@@ -30,6 +30,6 @@ void main() {
     manager.nextClient();
 
     expect(manager.clients.length, 1);
-    expect(manager.clients.first, 'Client B');
+    expect(manager.clients.first.name, 'Client B');
   });
 }

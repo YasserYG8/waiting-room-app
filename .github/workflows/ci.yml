@@ -10,10 +10,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.19.0'
+          channel: 'stable'
+          cache: true
+      - name: Prepare environment file
+        run: cp .env.example .env
       - name: Install dependencies
         run: flutter pub get
       - name: Run tests
